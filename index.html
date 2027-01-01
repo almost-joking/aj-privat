@@ -1,0 +1,12 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Almost Joking Studio</title>
+<style>body{margin:0;height:100vh;display:grid;place-items:center;background:#0b0c0e;color:#eee;font:20px system-ui;text-align:center}small{color:#9aa3ad}</style><p id="t">Einen Moment …</p>
+<script type="module">
+// Deutsch zuerst. Wer im Studio Englisch gewählt hat, liest Englisch, wer noch nie da war, bei einer Meldung beides.
+let l=null;try{l=localStorage.getItem('aj-sprache')}catch{}
+const sag=(de,en)=>{t.textContent=l=='en'?en:de;if(!l){t.append(document.createElement('br'),Object.assign(document.createElement('small'),{textContent:en,lang:'en'}))}}
+const m=location.hash.match(/^#([\w-]{4,20})\.([\w-]{43})$/),t=document.getElementById('t')
+if(l=='en')t.textContent='One moment …'
+try{await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});const s=(await navigator.serviceWorker.ready).active
+const ok=await new Promise(r=>{const c=new MessageChannel;c.port1.onmessage=e=>r(e.data);s.postMessage(m?{id:m[1],geheim:m[2]}:{},[c.port2])})
+if(ok=='netz'){sag('Gerade keine Verbindung. Ich versuche es gleich noch einmal …','No connection right now. Trying again in a moment …');setTimeout(()=>location.reload(),4000)}else if(ok)location.replace('s/');else{history.replaceState(null,'','.');m?sag('Diese Einladung gilt nicht mehr.','This invitation is no longer valid.'):sag('Dieses Studio öffnet sich nur mit einer Einladung.','This studio only opens with an invitation.')}}catch(e){sag('Dieser Browser kann das Studio nicht öffnen. Nimm bitte Chrome, Edge, Brave oder Firefox in einem normalen Fenster.','This browser cannot open the studio. Please use Chrome, Edge, Brave or Firefox in a normal window.')}
+</script></html>
